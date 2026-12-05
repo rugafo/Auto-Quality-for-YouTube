@@ -15,6 +15,6 @@ export const config = {
     { "hd2880": "5K" },
     { "highres": "8K" }
   ],
-  "defaultQuality": "480p",
+  "defaultQuality": "large",
   "defaultAutopause": false,
 }

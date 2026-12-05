@@ -27,7 +27,7 @@ chrome.runtime.onInstalled.addListener((details) => {
     case chrome.runtime.OnInstalledReason.SHARED_MODULE_UPDATE:
       break;
   }
-  resetStorage();
+  initStorage();
   initAlarms();
   initListener();
 });
@@ -68,7 +68,12 @@ const initStorage = () => {
         .set({ qualityList: config.qualityList })
         .then(() => { });
     }
-    if (undefined === result.quality) {
+    if (
+      undefined === result.quality ||
+      !config.qualityList.some((option) =>
+        Object.prototype.hasOwnProperty.call(option, result.quality)
+      )
+    ) {
       chrome.storage.local
         .set({ quality: config.defaultQuality })
         .then(() => { });
@@ -79,18 +84,6 @@ const initStorage = () => {
         .then(() => { });
     }
   });
-};
-
-const resetStorage = () => {
-  chrome.storage.local
-    .set({ qualityList: config.qualityList })
-    .then(() => { });
-  chrome.storage.local
-    .set({ quality: config.defaultQuality })
-    .then(() => { });
-  chrome.storage.local
-    .set({ autopause: config.defaultAutopause })
-    .then(() => { });
 };
 
 const initAlarms = () => {

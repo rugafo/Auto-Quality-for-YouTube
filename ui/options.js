@@ -47,8 +47,7 @@ function loadSettings() {
   chrome.storage.local
     .get(["qualityList", "quality", "autopause"])
     .then((result) => {
-      result.qualityList = [];
-      if (result.qualityList && result.qualityList !== undefined && result.qualityList.length > 0) {
+      if (result.qualityList && result.qualityList.length > 0) {
         document.getElementById("quality").innerHTML = "";
         result.qualityList.forEach((option) => {
           const [key, value] = Object.entries(option)[0];
