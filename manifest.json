@@ -13,12 +13,12 @@
    },
    "content_scripts": [ {
       "js": [ "/contentscripts/any.js" ],
-      "matches": [ "\u003Call_urls>" ],
+      "matches": [ "https://*.youtube.com/*" ],
       "run_at": "document_start",
       "world": "ISOLATED"
    }, {
       "js": [ "/contentscripts/youtube.com.js" ],
-      "matches": [ "\u003Call_urls>" ],
+      "matches": [ "https://*.youtube.com/*" ],
       "run_at": "document_start",
       "world": "MAIN"
    } ],
@@ -33,7 +33,7 @@
       } ]
    },
    "default_locale": "en",
-   "host_permissions": [ "\u003Call_urls>" ],
+   "host_permissions": [ "https://*.youtube.com/*" ],
    "icons": {
       "128": "icons/icon128.png",
       "16": "icons/icon16.png",
@@ -47,7 +47,7 @@
    "update_url": "https://clients2.google.com/service/update2/crx",
    "version": "2.1.3",
    "web_accessible_resources": [ {
-      "matches": [ "\u003Call_urls>" ],
+      "matches": [ "https://*.youtube.com/*" ],
       "resources": [ "inj/ytcom.js" ]
    } ]
 }

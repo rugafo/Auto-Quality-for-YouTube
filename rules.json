@@ -5,6 +5,7 @@
 		"action": { "type": "block" },
 		"condition": {
 			"urlFilter": "|https://googleads.g.doubleclick.net",
+			"initiatorDomains": ["youtube.com"],
 			"resourceTypes": ["script"]
 		}
 	}

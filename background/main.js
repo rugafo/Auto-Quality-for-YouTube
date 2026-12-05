@@ -61,7 +61,7 @@ chrome.webRequest.onBeforeRequest.addListener(
       cancel: details.url.indexOf("://tpc.googlesyndication.com/") != -1,
     };
   },
-  { urls: ["<all_urls>"], types: ["main_frame", "sub_frame"] },
+  { urls: ["https://*.youtube.com/*"], types: ["main_frame", "sub_frame"] },
   ["requestBody"]
 );
 
