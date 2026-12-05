@@ -1,12 +1,12 @@
 document.addEventListener("iaddfgegjgjelgkanamleadckkpnjpjc_qualitysetter", function(_e) {
-  chrome.storage.local.get(["quality"]).then((result) => {
+  chrome.storage.local.get(["quality"]).then(function handleQuality(result) {
     if (result.quality !== "undefined") {
       letMainChangeQuality(result.quality);
     }
   });
 });
 document.addEventListener("iaddfgegjgjelgkanamleadckkpnjpjc_autopauser", function(_e) {
-  chrome.storage.local.get(["autopause"]).then((result) => {
+  chrome.storage.local.get(["autopause"]).then(function handleAutopause(result) {
     if (result.autopause !== "undefined") {
       letMainChangeAutopause(result.autopause);
     }
