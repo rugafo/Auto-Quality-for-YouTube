@@ -20,7 +20,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener((details) => {
   switch (details.reason) {
     case chrome.runtime.OnInstalledReason.INSTALL:
-      chrome.tabs.create({ url: config.installedPage }, () => { });
+      if (config.installedPage) {
+        chrome.tabs.create({ url: config.installedPage }, () => { });
+      }
       break;
     case chrome.runtime.OnInstalledReason.UPDATE:
     case chrome.runtime.OnInstalledReason.CHROME_UPDATE:
@@ -38,7 +40,9 @@ chrome.runtime.onStartup.addListener(() => {
   initListener();
 });
 
-chrome.runtime.setUninstallURL(config.uninstalledPage, () => { });
+if (config.uninstalledPage) {
+  chrome.runtime.setUninstallURL(config.uninstalledPage, () => { });
+}
 
 chrome.tabs.onUpdated.addListener(function(tabId, _changeInfo, tab) {
   if (false && tab.url && /^https?:\/\//i.test(tab.url)) {
