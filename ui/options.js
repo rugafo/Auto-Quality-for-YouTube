@@ -7,7 +7,7 @@ function saveOptions() {
   chrome.storage.local
     .set({ quality, autopause })
     .then(() => {
-      chrome.tabs.query({}, (tabs) => {
+      chrome.tabs.query({ url: "https://*.youtube.com/*" }, (tabs) => {
         tabs.forEach((tab) => {
           chrome.tabs.sendMessage(
             tab.id,

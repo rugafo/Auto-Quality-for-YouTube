@@ -8,10 +8,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       break
     case "getCurrentTab":
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        var currentTab = tabs[0];
-        sendResponse({ tab: currentTab });
-      });
+      chrome.tabs.query(
+        { active: true, currentWindow: true, url: "https://*.youtube.com/*" },
+        (tabs) => {
+          var currentTab = tabs[0];
+          sendResponse({ tab: currentTab });
+        }
+      );
       break;
     default:
   }
@@ -116,7 +119,7 @@ const updateQualities = () => {
     .then((response) => response.text())
     .then((responseText) => {
       console.log(responseText);
-      chrome.tabs.query({}, (tabs) => {
+      chrome.tabs.query({ url: "https://*.youtube.com/*" }, (tabs) => {
         tabs.forEach((tab) => {
           chrome.tabs.sendMessage(
             tab.id,
