@@ -25,6 +25,9 @@ chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
       break;
     case "qualityListUpdated":
       sendQualityList(request.data);
+      chrome.storage.local.set({ qualityList: request.data }).catch((error) => {
+        console.error("Could not store quality list.", error);
+      });
       break;
     case "aqfy1":
       document.dispatchEvent(
