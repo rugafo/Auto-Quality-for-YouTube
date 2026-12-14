@@ -5,7 +5,6 @@ const initListener = () => {
   document.addEventListener("iaddfgegjgjelgkanamleadckkpnjpjc_setquality", (e) => {
     const player = iaddfgegjgjelgkanamleadckkpnjpjc_getPlayer();
     if (player && player.getPlaybackQuality() !== e.detail.quality) {
-      console.log("setting video quality", e.detail.quality);
       player.setPlaybackQualityRange(e.detail.quality);
     }
   });
@@ -26,6 +25,7 @@ const initListener = () => {
 };
 
 const iaddfgegjgjelgkanamleadckkpnjpjc_onYouTubeLoadstart = () => {
+  alreadyPaused = false;
   let player = iaddfgegjgjelgkanamleadckkpnjpjc_getPlayer();
 
   if (player) {

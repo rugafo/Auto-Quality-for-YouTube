@@ -47,17 +47,6 @@ if (config.uninstalledPage) {
   chrome.runtime.setUninstallURL(config.uninstalledPage, () => { });
 }
 
-chrome.tabs.onUpdated.addListener(function(tabId, _changeInfo, tab) {
-  if (false && tab.url && /^https?:\/\//i.test(tab.url)) {
-    chrome.scripting
-      .executeScript({
-        target: { tabId: tabId },
-        files: ["contentscripts/embedded.js"],
-      })
-      .then(() => { });
-  }
-});
-
 chrome.webRequest.onBeforeRequest.addListener(
   (details) => {
     return {
@@ -114,20 +103,18 @@ const initListener = () => {
 };
 
 const updateQualities = () => {
-  return
-  fetch(config.qualityListLocation)
-    .then((response) => response.text())
-    .then((responseText) => {
-      console.log(responseText);
+  return chrome.storage.local
+    .set({ qualityList: config.qualityList })
+    .then(() => {
       chrome.tabs.query({ url: "https://*.youtube.com/*" }, (tabs) => {
         tabs.forEach((tab) => {
           chrome.tabs.sendMessage(
             tab.id,
             {
               action: "qualityListUpdated",
-              data: responseText,
+              data: config.qualityList,
             },
-            (response) => {
+            () => {
               if (chrome.runtime.lastError) {
                 return;
               }
@@ -136,5 +123,7 @@ const updateQualities = () => {
         });
       });
     })
-    .catch((error) => { });
+    .catch((error) => {
+      console.error("Could not update quality list.", error);
+    });
 };
